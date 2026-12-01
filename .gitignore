@@ -1,0 +1,13 @@
+.env
+appsettings.Development.json
+*.db
+*.db-shm
+*.db-wal
+bin/
+obj/
+node_modules/
+frontend/dist/
+frontend/.angular/
+.vs/
+slides/
+backend/Workshop.Api/appsettings.json

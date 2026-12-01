@@ -1,0 +1,66 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend (Debug)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-backend-debug",
+      "program": "${workspaceFolder}/backend/Workshop.Api/bin/Debug/net10.0/Workshop.Api.dll",
+      "cwd": "${workspaceFolder}/backend/Workshop.Api",
+      "console": "internalConsole",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5080"
+      }
+    },
+    {
+      "name": "Backend (Release)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-backend-release",
+      "program": "${workspaceFolder}/backend/Workshop.Api/bin/Release/net10.0/Workshop.Api.dll",
+      "cwd": "${workspaceFolder}/backend/Workshop.Api",
+      "console": "internalConsole",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Production",
+        "ASPNETCORE_URLS": "http://localhost:5080"
+      }
+    },
+    {
+      "name": "Frontend (Debug)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm start",
+      "cwd": "${workspaceFolder}/frontend"
+    },
+    {
+      "name": "Frontend (Release)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npx ng serve --configuration production",
+      "cwd": "${workspaceFolder}/frontend"
+    },
+    {
+      "name": "Chrome (Angular em :4200)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/frontend"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack (Debug)",
+      "configurations": ["Backend (Debug)", "Frontend (Debug)"],
+      "stopAll": true
+    },
+    {
+      "name": "Full Stack (Release)",
+      "configurations": ["Backend (Release)", "Frontend (Release)"],
+      "stopAll": true
+    }
+  ]
+}
